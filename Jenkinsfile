@@ -58,6 +58,11 @@ pipeline {
                 sh 'docker push 192.168.10.210:5000/calculator-div:latest'
             }
         }
+        stage('Deploy to Kubernetes') {
+            steps {
+               sh 'kubectl apply -f kubernetes/'
+    }
+}
     }
 
     post {
